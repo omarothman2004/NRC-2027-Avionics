@@ -3,7 +3,7 @@
 # 🚀 NRC 2027 Payload Avionics Board 
 
 **4-layer, customised telemetry and sensor board for UH Rocketry (NRC Team 1)**  
-Designed in **KiCad 10** · **Rev 4** (`2026-11-08`)
+Designed in **KiCad 10** · **Rev 4**
 
 <p>
   <a href="https://www.ukseds.org/"><img src="docs/assets/ukseds-logo.png" alt="UKSEDS" height="44"></a>
