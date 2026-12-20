@@ -1,63 +1,21 @@
-# NRC-2027-Avionics
-This repository houses the payload telemetry electronics for UH Rocketry Club, as part of my team's entry for the 2027 UK National Rocketry Competition (NRC). 
-# 🚀 NRC 2027 Avionics & Flight Computer Payload
+NRC 2027 Payload Avionics
 
-![Build Status](https://img.shields.io/badge/KiCad-v10.0.8-blue)
-![Platform](https://img.shields.io/badge/Hardware-Teensy%204.1-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
+A 4-layer, customised telemetry and sensor payload board for **UH Rocketry (NRC Team 1)**, designed in **KiCad 10** (`Rev 4`, `2026-11-08`).
 
+## Subsystem Overview
+- **Compute:** PJRC Teensy 4.0 (`U1`, i.MX RT1062)
+- **Power & Rails:** `J1` Phoenix terminal (`BAT_IN`) → `U5` (`MIC5219-3.3YM5` / `3V3_OUT`) → `U8` (`TPS7A2018PDBVR` `1V8` LDO for `U2` `VDDIO` / I²C domain)
+- **Level Shifting:** `U9` (`PCA9306`) bridging 3.3 V and 1.8 V I²C domains (verify CSV export includes `U9` and `R13`–`R15`)
+- **Sensors & Storage:** `U2` (`ICM-20948` 9-axis IMU), `U3` (`BMP390L` barometer), `U7` (`W25Q128JVSIQ` 128 Mbit NOR flash)
+- **RF & Timing:** `U4` (`RFM95W-868S2` LoRa on `J2` SMA), `U6` (`NEO-M8N` GNSS on `J3` U.FL with `L1` 27 nH)
+- **Indicators:** `Q1` (`2N3904`) + `LS1` (`PKM13EPYH4000-A0`) buzzer, `Q2`/`Q3` (`2N7002`) NMOS status LEDs (`RED_1`, `GREEN_2`), and `TP1`–`TP10` test points
 
-Designed and maintained by the **UH Rocketry Team**.
+## Impedance & Net Classes (`JLC04161H-7628`)
+- **50 Ω RF (`ANT`, `RF_IN`):** `0.306 mm` width, `0.20 mm` ground clearance
+- **Power Trunks:** `0.50–0.80 mm`
+- **High-Current Branches:** `0.40 mm`
+- **Standard Digital / I²C:** `0.20–0.25 mm`
 
----
-
-## 📌 System Architecture
-
-The core electronics suite is built around a single-board **Teensy 4.1 (ARM Cortex-M7 @ 600 MHz)** powering real-time sensor polling, long-range RF transmission, and auxiliary recovery diagnostics.
-
-### Primary Hardware Modules
-* **Flight Processing Unit:** PJRC Teensy 4.1
-* **Barometric Pressure & Altitude:** Bosch BMP390L ($I^2C$ `0x77`)
-* **Inertial Measurement Unit (IMU):** MPU-6050 6-DOF ($I^2C$ `0x68`)
-* **GPS Tracking:** u-blox NEO-M8N (UART `Serial1`)
-* **Communication:** HopeRF RFM95W 868 MHz LoRa Transceiver (SPI0 + `DIO0`)
-* **Power Regulation:** Microchip MIC5219-3.3 LDO (3.7V LiPo to $+3.3\text{V}$)
-* **Rocket Alerts:** WS2812B RGB Status LED + Transistor-Driven 90dB Recovery Buzzer
-* **Safety Isolation:** 2-Pin Arming Header / Jumper Circuit
-
----
-
-## 📁 Repository Organization
-
-| Directory | Description |
-| :--- | :--- |
-| `hardware/` | KiCad 9 schematic files, PCB layout, symbol libraries, and BOM spreadsheets. |
-| `firmware/` | PlatformIO / C++ source code for sensor loops, data parsing, and telemetry transmission. |
-| `docs/` | Presentation slides for Preliminary Design Review (PDR), sensor datasheets, and NRC rules. |
-| `ground-station/` | Receiver scripts and serial monitor parsing tools for ground control tracking. |
-
----
-
-## ⚡ Hardware Features & Enhancements (vs 2026 Baseline)
-- **High-Frequency Motion Tracking:** Integrated 6-DOF IMU for acceleration and roll-rate diagnostics during motor burn.
-- **Battery Monitoring:** Resistor divider network routing live supply voltage to Teensy ADC pin (`A0`).
-- **Keyed Power Isolation:** External arming header to prevent battery drain and premature ejection power-ups.
-- **Microsecond Data Sync:** Optional GPS `TIMEPULSE` (PPS) routing for atomic-clock synchronized telemetry logs.
-
----
-
-## 🛠 Setup & Testing
-
-### Prerequisites
-* **KiCad 10.0+** (for editing PCB and schematic files)
-* **VS Code + PlatformIO** or **Arduino IDE** with Teensyduino installed
-* **TinyGPS++** & **RadioLib** libraries for standalone testing
-
-### Quick Hardware Verification
-1. Flash `firmware/test/imu_i2c_scan_test` to verify $I^2C$ address recognition (`0x77` BMP390, `0x68` MPU-6050).
-2. Run `firmware/test/gps_standalone_test` outside with open sky access to verify satellite lock (9600 baud).
-
----
-
-## 📜 License
-Distributed under the MIT License. See `LICENSE` for more information.
+## Current Status
+- Rev 4 schematic and 59-line CSV BOM staged in `hardware/payload-helios/`.
+- Pending final `F8` BOM re-export (`U9`, `R13`–`R15`), cluster routing/zone refill, and zero-error ERC/DRC sign-off.
