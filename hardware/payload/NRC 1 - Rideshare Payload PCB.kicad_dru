@@ -1,0 +1,4 @@
+(version 1)
+(rule "U1 pad spacing"
+  (constraint clearance (min 0.12mm))
+  (condition "A.memberOfFootprint('U1') && B.memberOfFootprint('U1')"))
