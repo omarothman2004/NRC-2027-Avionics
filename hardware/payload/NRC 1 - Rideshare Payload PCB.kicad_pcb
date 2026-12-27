@@ -4677,7 +4677,7 @@
 			(uuid "21bee208-326e-448d-9c1a-dc5d5d3f2ef2")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/16OOt/OneDrive - University of Hertfordshire/UHRK/2027 - Electronics/External Parts/Teensy 4.0/Teensy_4.0_Assembly.STEP"
+		(model "${KIPRJMOD}/../External Parts/Teensy 4.0/Teensy_4.0_Assembly.STEP"
 			(offset
 				(xyz 33 9.5 -12)
 			)
@@ -7053,7 +7053,7 @@
 			(uuid "06db1824-78ce-4ea0-8fb7-4e29fa66845e")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/16OOt/OneDrive - University of Hertfordshire/UHRK/2027 - Electronics/External Parts/NEO-M8N-0.STEP"
+		(model "${KIPRJMOD}/../External Parts/NEO-M8N-0.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13860,7 +13860,7 @@
 			(uuid "82045a88-ba8c-40c4-8a1b-7d4d79cb7924")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/16OOt/OneDrive - University of Hertfordshire/UHRK/2027 - Electronics/External Parts/RFM95W-868S2 LORA/RFM95W-868S2.step"
+		(model "${KIPRJMOD}/../External Parts/RFM95W-868S2 LORA/RFM95W-868S2.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15622,7 +15622,7 @@
 			(uuid "919d95be-18ab-4d2e-a51b-3851ef4e90fb")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/16OOt/OneDrive - University of Hertfordshire/UHRK/2027 - Electronics/External Parts/W25Q128JVSIQ NOR Flash/W25Q128JVSIQ.step"
+		(model "${KIPRJMOD}/../External Parts/W25Q128JVSIQ NOR Flash/W25Q128JVSIQ.step"
 			(offset
 				(xyz 0 0 0)
 			)
