@@ -77,10 +77,10 @@ Vias: 0.6 mm diameter, 0.3 mm drill.
 | `hardware/payload/` | KiCad project, schematic and PCB |
 | `hardware/External Parts/` | Third-party footprints, symbols and 3D models |
 | `hardware/Silkscreen.pretty/` | Silkscreen graphics |
-| `schematics/` | [Schematic PDF](schematics/ridesharepayload_rev5.pdf) |
+| `schematics/` | [Latest schematic (Rev 5)](schematics/ridesharepayload_rev5.pdf) and earlier revisions |
 | `fabrication/` | Gerber and drill files |
 | `bom/` | Bill of materials |
-| `CAD/` | CATIA parts and STEP model |
+| `CAD/` | CATIA parts |
 | `images/` | 3D renders |
 
 ## 🏭 Building one
