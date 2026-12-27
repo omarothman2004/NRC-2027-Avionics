@@ -80,7 +80,7 @@ Vias: 0.6 mm diameter, 0.3 mm drill.
 | `schematics/` | [Latest schematic (Rev 5)](schematics/ridesharepayload_rev5.pdf) and earlier revisions |
 | `fabrication/` | Gerber and drill files |
 | `bom/` | Bill of materials |
-| `CAD/` | CATIA parts and STEP model |
+| `CAD/` | CATIA parts |
 | `images/` | 3D renders |
 
 ## 🏭 Building one
